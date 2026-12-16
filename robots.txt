@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin
+Disallow: /account
+
+Sitemap: https://moyenhillsofficial.com/sitemap.xml
