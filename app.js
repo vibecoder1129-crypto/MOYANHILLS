@@ -870,7 +870,7 @@ window.mhData.catalog.then(({ products }) => {
 (() => {
   const sb = window.mhData.supabase;
   if (!sb || navigator.webdriver || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
-  if (location.hostname === 'localhost' || location.hostname.endsWith('.netlify.app')) return;
+  if (location.hostname === 'localhost' || location.hostname.endsWith('.netlify.app') || location.hostname.endsWith('.workers.dev')) return;
   try { if (localStorage.getItem('mh-team')) return; } catch { /* storage blocked: count it */ }
   const qs = new URLSearchParams(location.search);
   let source = qs.get('utm_source') || qs.get('ref') || '';

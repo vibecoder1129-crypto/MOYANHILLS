@@ -1,4 +1,4 @@
-# MOYEN HILLS on Cloudflare Pages: the same headers as netlify.toml (keep them in step).
+# MOYEN HILLS on Cloudflare (wrangler.jsonc + build.sh) and Netlify: the same headers as netlify.toml (keep them in step).
 # "! Name" drops a header set by an earlier rule, so each page gets exactly one CSP.
 
 /*
