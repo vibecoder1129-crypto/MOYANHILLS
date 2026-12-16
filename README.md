@@ -26,11 +26,31 @@ Open `index.html` in a browser. Live hosting: Cloudflare (wrangler.jsonc, build 
 - `supabase/tracking.sql`: parcel tracking numbers and the "your order is on its way" email. **Run it last** (after `payments.sql`, or after `notify.sql` without card payments). See [Shipping and tracking](#shipping-and-tracking)
 - `supabase/low-stock.sql`: emails the shop when a size drops to 2 or fewer. Run it after `notify.sql`.
 - `supabase/features.sql`: gift message at checkout, "Notify me when it's back" for sold-out sizes, and customer reviews with photos (approved on the admin page, Reviews tab). Run it after `low-stock.sql`, every time you re-run the files above.
+- `drop.html` + `drop.css` + `drop.js`: the **drop page** (ART WILL TEE RESTOCK: email sign-up + password). See [Drop page](#drop-page-password-for-restocks)
+- `worker.js`: Cloudflare's small script that sends visitors to the drop page while it is on (see `wrangler.jsonc`). Not copied to the public site.
+- `supabase/drop.sql`: the drop page's on/off switch and password check. Run it after `privacy.sql` (safe to re-run).
 - `vercel.json` + `.vercelignore` (Vercel) or `netlify.toml` (Netlify): security headers, and files kept off the public site
 - `fonts/`: the Inter Tight font, self-hosted
 - `site.css`: the design
 - `motion.js`: the moving parts that need a script (words rising out of a mask, photos opening up, buttons that lean toward the mouse). The loading screen, page transitions and hovers are CSS in `site.css` under **Motion**. Everything stays still for visitors who turn on reduced motion.
 - `images/`: logo and product photos
+
+## Drop page (password for restocks)
+
+For a drop or restock, the whole shop can wait behind one page: big **ART WILL TEE RESTOCK** over the lookbook photos,
+**SIGN-UP TO SKIP THE LINE** (goes to the same Brevo list as "Join the Hills family"), and **ENTER PASSWORD**.
+
+- **Turn it on/off and set the password:** admin page → **Drop page** tab. Live within about 15 seconds.
+  **Preview** opens the page without turning it on.
+- A wrong password shows red **INVALID PASSWORD** above the box. The right one opens the whole shop on that phone or
+  computer for 30 days. Capital letters don't matter. A new password locks everyone out until they type the new one.
+- The password is checked on the server (Cloudflare `worker.js` asks the database, `supabase/drop.sql`), so it can't be
+  found in the page's code. Only a one-way hash of it is stored. Too many wrong tries are slowed down.
+- Always open while it is on: the admin page, Account, Terms, Privacy and Cancel an order.
+- If the database can't be reached, the shop stays open rather than locking everyone out.
+- Use a video instead of the photos: put it in `images/drop.mp4` and add `data-video="images/drop.mp4"` to
+  `<div class="drop__media" …>` in `drop.html`.
+- Only works on Cloudflare hosting (the Netlify/Vercel fallbacks ignore it and keep the shop open).
 
 ## Latvian and English
 

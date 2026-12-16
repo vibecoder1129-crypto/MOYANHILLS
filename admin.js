@@ -132,7 +132,7 @@
       $('[data-preview]').hidden = false;
       $('[data-tab="log"]').hidden = true;
       $('[data-tab="admins"]').hidden = true;
-      loadStats(); loadVisits(); loadProducts(); loadPromos(); loadOrders(); loadWithdrawals(); loadReviews();
+      loadStats(); loadVisits(); loadProducts(); loadPromos(); loadOrders(); loadWithdrawals(); loadReviews(); loadDrop();
       return;
     }
     shownFor = '';
@@ -152,7 +152,7 @@
     shownFor = myEmail;
     // This device belongs to the team: the shop's own visits are not counted (app.js)
     try { localStorage.setItem('mh-team', '1'); } catch { /* fine */ }
-    loadStats(); loadVisits(); loadProducts(); loadPromos(); loadOrders(); loadWithdrawals(); loadReviews(); loadAlerts(); loadLog(); loadAdmins();
+    loadStats(); loadVisits(); loadProducts(); loadPromos(); loadOrders(); loadWithdrawals(); loadReviews(); loadDrop(); loadAlerts(); loadLog(); loadAdmins();
   }
 
   /* ---------- Two-step code (authenticator app) ---------- */
@@ -1042,9 +1042,56 @@
     });
   }
 
+  /* ---------- Drop page (password gate, supabase/drop.sql) ---------- */
+  const dropForm = $('[data-drop-form]');
+  const dropState = $('[data-drop-state]');
+  const dropMsg = $('[data-drop-msg]');
+  const dropCount = $('[data-drop-count]');
+  const showDrop = (g) => {
+    dropForm.enabled.checked = !!g.enabled;
+    dropCount.hidden = !g.enabled;
+    const when = g.updated_at ? new Date(g.updated_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    dropState.innerHTML = `<span class="adm__pill ${g.enabled ? 'adm__pill--bad' : 'adm__pill--ok'}">${g.enabled ? 'On: shop locked' : 'Off: shop open'}</span>
+      <span class="adm__muted">${g.has_password ? 'A password is set.' : 'No password yet.'}${when ? ` Last change ${esc(when)}${g.updated_by ? ` by ${esc(g.updated_by)}` : ''}.` : ''}</span>`;
+  };
+
+  async function loadDrop() {
+    if (!sb) { dropState.textContent = 'The drop page works once the database is connected.'; dropForm.querySelector('button').disabled = true; return; }
+    const { data, error } = await sb.rpc('admin_drop_gate');
+    if (error) {
+      dropState.innerHTML = /admin_drop_gate/.test(error.message)
+        ? 'The drop page needs a database update first (supabase/drop.sql).'
+        : `<span class="is-bad">${esc(error.message)}</span>`;
+      return;
+    }
+    showDrop(data);
+  }
+
+  dropForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!sb) return;
+    const on = dropForm.enabled.checked;
+    const password = dropForm.password.value.trim();
+    if (password && password.length < 4) { dropMsg.textContent = 'The password needs at least 4 characters.'; dropMsg.className = 'adm__msg is-bad'; return; }
+    if (on && !confirm(password
+      ? 'Turn the drop page ON with this new password? Everyone will need it to get into the shop.'
+      : 'Turn the drop page ON? Everyone will need the password to get into the shop.')) return;
+    const button = dropForm.querySelector('button');
+    button.disabled = true;
+    dropMsg.className = 'adm__msg';
+    dropMsg.textContent = 'Saving…';
+    const { data, error } = await sb.rpc('admin_set_drop_gate', { p_enabled: on, p_password: password || null });
+    button.disabled = false;
+    if (error) { dropMsg.textContent = error.message; dropMsg.className = 'adm__msg is-bad'; return; }
+    dropForm.password.value = '';
+    showDrop(data);
+    dropMsg.textContent = on ? 'Saved. The drop page is ON (live within about 15 seconds).' : 'Saved. The drop page is off and the shop is open.';
+    loadLog();
+  });
+
   /* ---------- Change log ---------- */
   const logList = $('[data-log]');
-  const WHAT = { products: 'product', promo_codes: 'promo code', orders: 'order', admins: 'admin' };
+  const WHAT = { products: 'product', promo_codes: 'promo code', orders: 'order', admins: 'admin', drop_page: 'the' };
   const VERB = { insert: 'added', update: 'changed', delete: 'deleted' };
   const short = (v) => { const t = typeof v === 'string' ? v : JSON.stringify(v); return t && t.length > 60 ? `${t.slice(0, 57)}…` : t ?? 'empty'; };
 

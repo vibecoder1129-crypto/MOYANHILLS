@@ -191,3 +191,8 @@
 .adm__waiting a { font-size: var(--t-sm); }
 
 .adm__headtools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Drop page tab */
+.adm__count--on { background: #000; }
+.adm__drop { max-width: 560px; }
+.adm__dropstate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
