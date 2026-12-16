@@ -1,0 +1,12 @@
+// MOYEN HILLS on Cloudflare (Workers static assets). No server code: Cloudflare only serves dist/.
+// Build command: sh build.sh    Deploy command: npx wrangler deploy
+{
+  "name": "moyenhills",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // Clean URLs like Netlify: /admin serves admin.html, /admin.html redirects to /admin.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
