@@ -1,7 +1,7 @@
 # MOYEN HILLS store
 
 A store for MOYEN HILLS. Plain HTML, CSS and JavaScript, no build step.
-Open `index.html` in a browser, or host the folder on GitHub Pages, Netlify or Vercel.
+Open `index.html` in a browser. Live hosting: Cloudflare (wrangler.jsonc, build command `sh build.sh`, deploy command `npx wrangler deploy`, branch `main`); netlify.toml is kept as a fallback.
 
 ## Files
 
