@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Designed & built by Archit Gajjar -->
+<html lang="en" translate="no" class="drop-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>MOYEN HILLS — ART WILL TEE RESTOCK</title>
+  <meta name="description" content="ART WILL TEE RESTOCK. Sign up to skip the line, or enter the password.">
+  <meta property="og:title" content="MOYEN HILLS — ART WILL TEE RESTOCK">
+  <meta property="og:description" content="ART WILL TEE RESTOCK. Sign up to skip the line, or enter the password.">
+  <meta property="og:image" content="https://moyenhillsofficial.com/images/lb-duo.jpg">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/lb-duo-800.jpg" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="drop.css">
+  <script src="boot.js"></script>
+</head>
+<body class="drop">
+  <!-- Background: photos fade into each other with a slow zoom.
+       To use a video instead, put it in images/drop.mp4 and add data-video="images/drop.mp4" here. -->
+  <div class="drop__media" data-drop-media aria-hidden="true">
+    <img class="drop__slide is-on" src="images/lb-duo-800.jpg" srcset="images/lb-duo-480.jpg 480w, images/lb-duo-800.jpg 800w, images/lb-duo.jpg 1600w" sizes="100vw" alt="">
+    <img class="drop__slide" src="images/lb-crouch-800.jpg" srcset="images/lb-crouch-480.jpg 480w, images/lb-crouch-800.jpg 800w, images/lb-crouch.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+    <img class="drop__slide" src="images/lb-corridor-800.jpg" srcset="images/lb-corridor-480.jpg 480w, images/lb-corridor-800.jpg 800w, images/lb-corridor.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+    <img class="drop__slide" src="images/lb-vending-800.jpg" srcset="images/lb-vending-480.jpg 480w, images/lb-vending-800.jpg 800w, images/lb-vending.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+  </div>
+  <div class="drop__shade" aria-hidden="true"></div>
+  <div class="drop__grain" aria-hidden="true"></div>
+
+  <main class="drop__main">
+    <header class="drop__top">
+      <img class="drop__logo" src="images/logo.png" width="2400" height="262" alt="MOYEN HILLS">
+      <h1 class="drop__title" data-drop-title>ART WILL TEE RESTOCK</h1>
+    </header>
+
+    <form class="drop__block drop__sub" data-drop-sub novalidate>
+      <h2 class="drop__h">SIGN-UP TO SKIP THE LINE</h2>
+      <div class="drop__row">
+        <label class="sr" for="drop-email">email</label>
+        <input class="drop__input" id="drop-email" name="email" type="email" placeholder="email:" autocomplete="email" inputmode="email" required>
+        <button class="btn drop__join" type="submit">JOIN</button>
+      </div>
+      <p class="drop__msg" data-sub-msg role="status" aria-live="polite"></p>
+      <p class="drop__consent">By joining you agree to get emails about MOYEN HILLS drops and news. Unsubscribe any time from any email. <a href="/privacy">Privacy policy</a></p>
+    </form>
+
+    <form class="drop__block drop__pass" data-drop-pass method="post" action="/drop" novalidate>
+      <p class="drop__invalid" data-invalid role="alert" aria-live="assertive"></p>
+      <label class="drop__label" for="drop-password">ENTER PASSWORD:</label>
+      <div class="drop__field">
+        <input class="drop__input drop__input--pass" id="drop-password" name="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" required>
+        <button class="drop__eye" type="button" data-eye aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="drop__eye-x" d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button class="drop__enter" type="submit">ENTER</button>
+    </form>
+  </main>
+
+  <div class="drop__ticker" aria-hidden="true">
+    <div class="drop__track">
+      <span>ART WILL TEE</span><i>✦</i><span>RESTOCK</span><i>✦</i><span>MOYEN HILLS</span><i>✦</i><span>MADE IN LATVIA</span><i>✦</i>
+      <span>ART WILL TEE</span><i>✦</i><span>RESTOCK</span><i>✦</i><span>MOYEN HILLS</span><i>✦</i><span>MADE IN LATVIA</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- Right password: the page closes over itself, then the shop opens -->
+  <div class="drop__curtain" data-curtain aria-hidden="true">
+    <img src="images/logo.png" width="2400" height="262" alt="">
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="catalog.js" defer></script>
+  <script src="drop.js" defer></script>
+</body>
+</html>

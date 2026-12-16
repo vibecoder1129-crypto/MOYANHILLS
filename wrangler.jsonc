@@ -1,12 +1,23 @@
-// MOYEN HILLS on Cloudflare (Workers static assets). No server code: Cloudflare only serves dist/.
+// MOYEN HILLS on Cloudflare (Workers static assets). The site is plain files in dist/;
+// worker.js only runs for pages, to send visitors to the drop page while it is on (admin → Drop page).
 // Build command: sh build.sh    Deploy command: npx wrangler deploy
 {
   "name": "moyenhills",
+  "main": "worker.js",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Pages go through worker.js first; images, fonts, styles and scripts are served straight away.
+    "run_worker_first": ["/*", "!/images/*", "!/fonts/*", "!/vendor/*", "!/*.css", "!/*.js", "!/*.png", "!/*.jpg"],
     // Clean URLs like Netlify: /admin serves admin.html, /admin.html redirects to /admin.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
-  }
+  },
+  // Same public values as config.js (the publishable key is meant to be public).
+  "vars": {
+    "SUPABASE_URL": "https://kvykvcjwqjzaepdiwydd.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_3r7gOR4-BLAnIlMnbQ-mvg_wy07p1tp"
+  },
+  "observability": { "enabled": true }
 }

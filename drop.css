@@ -1,0 +1,174 @@
+/* MOYEN HILLS — the drop page (/drop): full-screen photos, ART WILL TEE RESTOCK, email sign-up, password.
+ * Anton (condensed headline type), self-hosted, SIL Open Font License (fonts/ANTON-OFL-LICENSE.txt) */
+@font-face { font-family: 'Anton'; font-style: normal; font-display: swap; font-weight: 400; src: url('fonts/anton-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Anton'; font-style: normal; font-display: swap; font-weight: 400; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+.drop-html, .drop { background: #0c0a07; }
+.drop {
+  --cond: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --red: #ff3b30;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  min-height: 100vh; min-height: 100svh;
+  color: #fff; overflow-x: hidden;
+}
+.drop :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- Background: photos crossfade with a slow zoom (Ken Burns) ---- */
+.drop__media { position: fixed; inset: 0; overflow: hidden; background: #2a2010; }
+.drop__slide, .drop__media video {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%;
+  opacity: 0; transform: scale(1.14); transition: opacity 1.6s ease, transform 9s linear;
+}
+.drop__slide.is-on, .drop__media video { opacity: 1; transform: scale(1.02); }
+.drop__media video { transition: none; transform: none; }
+/* Warm, dark grade like the restock teaser, darker at the top and bottom so the type reads */
+.drop__shade {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,.18) 52%, rgba(0,0,0,.78) 100%),
+    linear-gradient(0deg, rgba(196,128,22,.34), rgba(196,128,22,.34));
+  mix-blend-mode: normal;
+}
+.drop__grain {
+  position: fixed; inset: -50%; pointer-events: none; opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: drop-grain 1s steps(6) infinite;
+}
+@keyframes drop-grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-6%, 4%); } 40% { transform: translate(5%, -3%); }
+  60% { transform: translate(-3%, -6%); } 80% { transform: translate(6%, 5%); } 100% { transform: translate(0, 0); }
+}
+
+/* ---- Layout: phone first, one column, title at the top and the password near the thumb ---- */
+.drop__main {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  min-height: 100vh; min-height: 100svh;
+  width: min(100%, 460px); margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 20px calc(64px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.drop__top { width: 100%; }
+.drop__logo { width: min(46vw, 190px); height: auto; margin: 4px auto 14px; filter: invert(1); opacity: .92; }
+.drop__title {
+  font-family: var(--cond); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.6rem, 12.4vw, 4.4rem); line-height: .92; letter-spacing: .005em;
+  text-shadow: 0 2px 24px rgba(0,0,0,.35);
+  white-space: nowrap;
+}
+.drop__title .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em; }
+.drop__title .c { display: inline-block; }
+
+.drop__block { width: 100%; }
+.drop__sub { margin-top: clamp(28px, 16vh, 150px); }
+.drop__h {
+  font-family: var(--cond); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.7rem, 8vw, 2.25rem); line-height: 1; letter-spacing: .01em; margin-bottom: 14px;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35);
+}
+
+/* Same email box as "Join the Hills family": white box, black border, black JOIN button */
+.drop__row { display: flex; gap: 8px; }
+.drop__input {
+  flex: 1; min-width: 0; width: 100%; min-height: 50px; padding: 0 16px;
+  border: 1px solid #000; border-radius: var(--radius);
+  background: #fff; color: #000; font: inherit; font-size: 16px; /* 16px: no zoom on iPhone */
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  transition: box-shadow .25s ease, transform .25s var(--ease);
+}
+.drop__input::placeholder { color: #222; font-weight: 600; }
+.drop__input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,.55), 0 10px 30px rgba(0,0,0,.25); }
+.drop__join { min-height: 50px; padding: 0 22px; flex: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.drop__msg { min-height: 1.4em; margin-top: 10px; font-size: var(--t-sm); font-weight: 600; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.drop__consent { font-size: 11px; line-height: 1.45; color: rgba(255,255,255,.72); max-width: 36ch; margin: 2px auto 0; }
+.drop__consent a { color: #fff; }
+
+/* Password */
+.drop__pass { margin-top: auto; padding-top: 34px; display: flex; flex-direction: column; align-items: center; }
+.drop__invalid {
+  min-height: 1.3em; margin-bottom: 6px;
+  font-family: var(--cond); font-weight: 400; font-size: 1.35rem; line-height: 1.1; letter-spacing: .03em;
+  color: var(--red); text-shadow: 0 1px 14px rgba(0,0,0,.5);
+}
+.drop__invalid:empty { visibility: hidden; }
+.drop__label { display: block; margin-bottom: 10px; font-size: .95rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.drop__field { position: relative; width: 100%; }
+.drop__input--pass { padding-right: 52px; text-align: center; letter-spacing: .12em; font-weight: 700; }
+.drop__input--pass[type="password"] { letter-spacing: .3em; }
+.drop__eye {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: #000;
+}
+.drop__eye[aria-pressed="true"] .drop__eye-x { display: none; }
+.drop__enter {
+  margin-top: 14px; min-height: 40px; padding: 0 22px;
+  border: 1px solid #000; border-radius: 8px; background: #000; color: #fff;
+  font-size: var(--t-xs); font-weight: 800; letter-spacing: .14em;
+  box-shadow: 0 10px 26px rgba(0,0,0,.3);
+  transition: transform .2s var(--ease), background .2s ease;
+}
+.drop__enter:hover { background: #222; }
+.drop__enter:active { transform: scale(.96); }
+.drop__enter[disabled] { opacity: .7; cursor: progress; }
+.drop__pass.is-wrong .drop__input--pass { border-color: var(--red); box-shadow: 0 0 0 2px var(--red), 0 10px 30px rgba(0,0,0,.25); }
+.drop__pass.is-shake .drop__field { animation: drop-shake .42s cubic-bezier(.36,.07,.19,.97); }
+@keyframes drop-shake {
+  10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); }
+}
+.drop__pass.is-ok .drop__input--pass { border-color: #000; box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(0,0,0,.25); }
+
+/* Ticker along the bottom */
+.drop__ticker {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden;
+  padding: 9px 0 calc(9px + env(safe-area-inset-bottom));
+  background: #000; color: #fff; border-top: 1px solid rgba(255,255,255,.12);
+}
+.drop__track { display: flex; width: max-content; gap: 18px; animation: drop-ticker 26s linear infinite; }
+.drop__track span { font-family: var(--cond); font-size: .95rem; letter-spacing: .08em; }
+.drop__track i { font-style: normal; font-size: .7rem; opacity: .6; align-self: center; }
+@keyframes drop-ticker { to { transform: translateX(-50%); } }
+
+/* Right password: black curtain rises with the logo, then the shop opens */
+.drop__curtain {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  background: #000; transform: translateY(101%); transition: transform .75s var(--ease);
+  pointer-events: none;
+}
+.drop__curtain img { width: min(64vw, 420px); height: auto; filter: invert(1); opacity: 0; transform: translateY(18px); transition: opacity .5s ease .35s, transform .7s var(--ease) .35s; }
+.drop.is-in .drop__curtain { transform: none; pointer-events: auto; }
+.drop.is-in .drop__curtain img { opacity: 1; transform: none; }
+
+/* ---- Entrance (only with JavaScript; reduced motion skips it) ---- */
+.js .drop__logo, .js .drop__sub, .js .drop__pass { opacity: 0; transform: translateY(16px); }
+.js .drop__title .c { transform: translateY(110%); }
+.drop.is-ready .drop__logo { opacity: .92; transform: none; transition: opacity .9s ease, transform 1s var(--ease); }
+.drop.is-ready .drop__title .c { transform: none; transition: transform .9s var(--ease); transition-delay: calc(.15s + var(--i) * 28ms); }
+.drop.is-ready .drop__sub { opacity: 1; transform: none; transition: opacity .8s ease .75s, transform 1s var(--ease) .75s; }
+.drop.is-ready .drop__pass { opacity: 1; transform: none; transition: opacity .8s ease .95s, transform 1s var(--ease) .95s; }
+
+/* ---- Bigger screens: same column, larger type, photo fills the window ---- */
+@media (min-width: 760px) {
+  .drop__main { width: 100%; padding-top: 34px; }
+  .drop__top { width: min(100%, 1180px); }
+  .drop__title { font-size: clamp(4.4rem, 9.6vw, 9.5rem); }
+  .drop__logo { width: 220px; margin-bottom: 22px; }
+  .drop__sub { width: min(100%, 460px); margin-top: clamp(40px, 12vh, 120px); }
+  .drop__pass { width: min(100%, 380px); }
+  .drop__h { font-size: 2.5rem; }
+  .drop__slide { object-position: 50% 35%; }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .drop__sub { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop__slide { transition: opacity .6s ease; transform: none !important; }
+  .drop__grain, .drop__track { animation: none; }
+  .js .drop__logo, .js .drop__sub, .js .drop__pass, .js .drop__title .c { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .drop.is-ready .drop__logo { opacity: .92 !important; }
+  .drop__pass.is-shake .drop__field { animation: none; }
+  .drop__curtain, .drop__curtain img { transition: opacity .2s ease; transform: none; }
+  .drop__curtain { opacity: 0; }
+  .drop.is-in .drop__curtain { opacity: 1; }
+}

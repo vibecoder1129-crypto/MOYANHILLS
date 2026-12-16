@@ -97,6 +97,7 @@
         <button type="button" role="tab" class="adm__tab" data-tab="orders" aria-selected="false">Orders</button>
         <button type="button" role="tab" class="adm__tab" data-tab="withdrawals" aria-selected="false">Cancellations <span class="adm__count" data-wd-count hidden></span></button>
         <button type="button" role="tab" class="adm__tab" data-tab="reviews" aria-selected="false">Reviews <span class="adm__count" data-rv-count hidden></span></button>
+        <button type="button" role="tab" class="adm__tab" data-tab="drop" aria-selected="false">Drop page <span class="adm__count adm__count--on" data-drop-count hidden>ON</span></button>
         <button type="button" role="tab" class="adm__tab" data-tab="admins" aria-selected="false">Team</button>
         <button type="button" role="tab" class="adm__tab" data-tab="log" aria-selected="false">Change log</button>
       </nav>
@@ -187,6 +188,26 @@
         </div>
         <p class="adm__muted">Customers can review a piece from their account once their order has been sent. Nothing shows on the site until you approve it. “Hide” takes it off the site; “Delete” removes it and its photo for good.</p>
         <ul class="adm__list" data-reviews></ul>
+      </div>
+
+      <!-- Drop page: password gate for restocks (supabase/drop.sql + worker.js) -->
+      <div class="adm__panel" data-panel="drop" hidden>
+        <div class="adm__head">
+          <h1 class="adm__title">Drop page</h1>
+          <a class="btn btn--line" href="/drop?preview=1" target="_blank" rel="noopener">Preview</a>
+        </div>
+        <p class="adm__muted">While it is on, every visitor first sees the ART WILL TEE RESTOCK page. They can sign up for the email list there, and only people who type the password get into the shop (for 30 days on that phone or computer). Always open: this admin page, Account, Terms, Privacy and Cancel an order. Changes reach the live site within about 15 seconds.</p>
+        <form class="adm__card adm__form adm__drop" data-drop-form novalidate>
+          <p class="adm__dropstate" data-drop-state>Loading…</p>
+          <label class="adm__check"><input type="checkbox" name="enabled"> Drop page ON (shop locked behind the password)</label>
+          <label>New password <span class="adm__hint">Leave empty to keep the current one. Capital letters don’t matter. A new password logs everyone out, so they need the new one.</span>
+            <input name="password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="4" maxlength="100" placeholder="e.g. HILLS2027">
+          </label>
+          <div class="adm__actions">
+            <button class="btn" type="submit">Save</button>
+            <p class="adm__msg" data-drop-msg role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
 
       <!-- Team: owners manage it; editors only see the other editors -->
