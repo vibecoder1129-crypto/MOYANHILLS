@@ -3,8 +3,13 @@
 {
   "name": "moyenhills",
   "compatibility_date": "2026-12-16",
+  // Shop closed Dec 2026: worker.js shows closed/index.html on moyenhillsofficial.com, full site on workers.dev.
+  "main": "worker.js",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     // Clean URLs like Netlify: /admin serves admin.html, /admin.html redirects to /admin.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
